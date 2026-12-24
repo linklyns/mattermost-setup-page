@@ -42,14 +42,13 @@ html.js .s.on .r{animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;animation-
 .nav button{font:inherit;width:48px;height:48px;border-radius:50%;border:1px solid rgba(251,244,234,.3);background:rgba(16,32,26,.25);color:var(--ink);font-size:1.3rem;cursor:pointer;display:grid;place-items:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .nav button[hidden]{visibility:hidden;display:grid}
 .nav .tap{font-size:.9rem;color:var(--mute);opacity:.8}
-html:not(.js) .bars,html:not(.js) .nav{display:none}
+html:not(.js) .bars,html:not(.js) .nav,html:not(.js) .snd{display:none}
+.snd{position:fixed;z-index:6;top:calc(max(12px,env(safe-area-inset-top)) + 12px);right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(251,244,234,.3);background:rgba(16,32,26,.3);color:var(--ink);display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.snd[hidden]{display:none}
+.snd .x{display:none}.snd[aria-pressed=false] .x{display:inline}.snd[aria-pressed=false] .w{display:none}
 :focus-visible{outline:2px solid var(--glow);outline-offset:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.motes{position:fixed;inset:0;z-index:0;pointer-events:none}
-.motes i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,236,205,.55),rgba(255,236,205,0) 70%);animation:float linear infinite}
-@keyframes float{from{transform:translate3d(0,8vh,0)}to{transform:translate3d(14px,-108vh,0)}}
-html:not(.js) .motes{display:none}
-</style>
+html:not(.js) </style>
 <div class="bars" id="bars" aria-hidden="true"></div>
 
 <!-- 0 · The gift -->
@@ -229,32 +228,43 @@ html.js .s.on .seq>.typing{animation:rise .3s ease-out forwards,gone .25s ease-i
 
 <!-- 5 · Photos -->
 <style>
-#s5{--bg:linear-gradient(180deg,#2b2119 0%,#3b2c21 100%);--lamp:rgba(246,201,139,.26);--gy:28%}
-.table{position:relative;height:clamp(220px,34vh,270px);width:min(86vw,340px)}
-.pola{position:absolute;width:46%;background:#fdfaf4;padding:7px 7px 24px;border-radius:3px;box-shadow:0 14px 28px rgba(0,0,0,.4)}
-.pola svg{border-radius:1px}
-.pola:nth-child(1){left:0;top:24px;--r:-9deg}
-.pola:nth-child(2){left:27%;top:0;--r:4deg;z-index:2}
-.pola:nth-child(3){left:54%;top:34px;--r:-4deg}
-.pola:nth-child(4){left:14%;top:46%;--r:7deg;z-index:3}
-.pola:nth-child(5){left:46%;top:50%;--r:-6deg;z-index:4}
-.pola{transform:rotate(var(--r))}
-html.js .table .pola{opacity:0}
-html.js .s.on .table .pola{animation:drop .9s cubic-bezier(.2,.9,.3,1.1) forwards}
-.s.on .pola:nth-child(2){animation-delay:.2s}.s.on .pola:nth-child(3){animation-delay:.4s}.s.on .pola:nth-child(4){animation-delay:.6s}.s.on .pola:nth-child(5){animation-delay:.8s}
-@keyframes drop{from{opacity:0;transform:translateY(-26px) rotate(calc(var(--r) * 2))}to{opacity:1;transform:rotate(var(--r))}}
+#s5{--bg:linear-gradient(180deg,#2b2119 0%,#3b2c21 100%);--lamp:rgba(246,201,139,.26);--gy:28%;gap:18px;--sh:min(46vh,430px)}
+#s5 .car{flex:none;max-width:none;width:100vw;margin-inline:calc(50% - 50vw);display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px calc(50vw - min(39vw,170px));scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+#s5 .car::-webkit-scrollbar{display:none}
+.sl{flex:none;scroll-snap-align:center;margin:0;width:min(78vw,340px);height:var(--sh);display:grid;place-items:center}
+.sl img{display:block;max-width:min(78vw,340px);max-height:var(--sh);width:auto;height:auto;background:#fdfaf4;padding:7px;border-radius:5px;box-shadow:0 18px 36px rgba(0,0,0,.42)}
+.cnav{display:flex;align-items:center;justify-content:center;gap:18px}
+.cnav button{font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid rgba(251,244,234,.3);background:transparent;color:var(--ink);font-size:1.2rem;cursor:pointer}
+.cnav span{min-width:4.5em;text-align:center;color:var(--mute);font-variant-numeric:tabular-nums;font-size:.95rem}
+@media (max-height:700px){#s5{--sh:38vh;gap:12px}#s5 h2{font-size:1.9rem}}
 </style>
 <section class="s" id="s5" aria-label="Photos">
- <div class="table" role="img" aria-label="Drawings of instant photos spread on a table: mountains, a birthday cake, a lake, a campfire and a Christmas tree">
-  <div class="pola"><svg viewBox="0 0 100 80"><defs><linearGradient id="p1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9e6"/><stop offset="1" stop-color="#e9e3d2"/></linearGradient></defs><rect width="100" height="80" fill="url(#p1)"/><path d="M0 80 30 34l16 20 16-24 38 50z" fill="#6f8f76"/><path d="M30 34l7 10-7-2-6 3zM62 30l8 12-8-3-7 3z" fill="#fbf7ee"/></svg></div>
-  <div class="pola"><svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#e9d3c8"/><rect x="26" y="40" width="48" height="28" rx="4" fill="#fbf4ea"/><rect x="26" y="40" width="48" height="8" fill="#d4776a"/><path d="M40 40V28M50 40V26M60 40V28" stroke="#e6c48c" stroke-width="3"/><g fill="#f3a55b"><circle cx="40" cy="25" r="2.5"/><circle cx="50" cy="23" r="2.5"/><circle cx="60" cy="25" r="2.5"/></g></svg></div>
-  <div class="pola"><svg viewBox="0 0 100 80"><defs><linearGradient id="p3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c9a0"/><stop offset=".55" stop-color="#e9b48c"/><stop offset=".56" stop-color="#5f8aa0"/><stop offset="1" stop-color="#3f6a80"/></linearGradient></defs><rect width="100" height="80" fill="url(#p3)"/><circle cx="50" cy="42" r="12" fill="#fbe2b8"/><path d="M0 50h100" stroke="#3f6a80" stroke-width="2"/></svg></div>
-  <div class="pola"><svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#1f2834"/><g fill="#fbf4ea"><circle cx="18" cy="14" r="1.2"/><circle cx="72" cy="10" r="1.2"/><circle cx="86" cy="26" r="1.2"/><circle cx="34" cy="8" r="1"/></g><path d="M50 30c10 12 8 22 0 30-8-8-10-18 0-30z" fill="#f08f4b"/><path d="M50 42c5 6 4 12 0 16-4-4-5-10 0-16z" fill="#ffd99a"/><path d="M30 66l40-6M30 60l40 6" stroke="#6b4632" stroke-width="5" stroke-linecap="round"/></svg></div>
-  <div class="pola"><svg viewBox="0 0 100 80"><rect width="100" height="80" fill="#efe4d3"/><path d="M50 10 70 40H58l16 22H26l16-22H30z" fill="#3f6b55"/><rect x="45" y="62" width="10" height="10" fill="#6b4632"/><circle cx="50" cy="10" r="4" fill="#e6c48c"/><g fill="#d4776a"><circle cx="44" cy="34" r="2.4"/><circle cx="58" cy="48" r="2.4"/></g><circle cx="40" cy="54" r="2.4" fill="#e6c48c"/></svg></div>
+ <div class="car r" id="car" tabindex="0" aria-label="Family photos, swipe to see more">
+   <figure class="sl"><img src="memories-490341571042992/01.jpg" width="820" height="1200" alt="An old colorized photo of a woman and a young soldier standing in the grass" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/02.jpg" width="1400" height="1083" alt="The family with pumpkins and corn stalks, years ago" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/03.jpg" width="988" height="695" alt="A big group of relatives gathered in a living room" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/04.jpg" width="1400" height="1050" alt="The family relaxing on the couches in the living room" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/05.jpg" width="1050" height="1400" alt="A long hug on the stairs at home" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/06.jpg" width="1400" height="1050" alt="A night of bowling together" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/07.jpg" width="1400" height="1050" alt="Two brothers cuddling the family dog" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/08.jpg" width="1050" height="1400" alt="A brother and sister laughing on a bridge in the fall" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/09.jpg" width="1050" height="1400" alt="Halloween costumes on the front porch with carved pumpkins" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/10.jpg" width="1050" height="1400" alt="Three sisters dressed up in gowns" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/11.jpg" width="1400" height="1050" alt="Four of the guys dressed up in suits and a top hat" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/12.jpg" width="1400" height="1050" alt="A selfie in the stands at a game" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/13.jpg" width="1050" height="1400" alt="The missionary teddy bears on a shelf at home" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/14.jpg" width="1400" height="1050" alt="The stairway at home, taped up for painting" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/15.jpg" width="1400" height="1050" alt="Working on a laptop at the kitchen table in a winter coat" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/16.jpg" width="1400" height="1050" alt="Dad working at his desk with a headset on" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/17.jpg" width="1400" height="1050" alt="The little cousins playing on a bunk bed" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/18.jpg" width="733" height="794" alt="Kids watching the game on the computer with their dad" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/19.jpg" width="1400" height="1050" alt="Dad holding a new grandbaby" loading="lazy" decoding="async"></figure>
+   <figure class="sl"><img src="memories-490341571042992/20.jpg" width="1400" height="1129" alt="The whole family together by the Christmas tree" loading="lazy" decoding="async"></figure>
  </div>
+ <div class="cnav r" style="--d:.2"><button type="button" id="cprev" aria-label="Previous photo">‹</button><span id="ccount">1 / 20</span><button type="button" id="cnext" aria-label="Next photo">›</button></div>
  <div>
-  <h2 class="r" style="--d:.5">Every photo, right where we left it.</h2>
-  <p class="r" style="--d:.65">Birthdays, trips, holidays and ordinary Tuesdays, all saved in the conversations where we shared them.</p>
+  <h2 class="r" style="--d:.35">Every photo, right where we left it.</h2>
+  <p class="r" style="--d:.5">Birthdays, trips, holidays and ordinary Tuesdays, all saved in the conversations where we shared them.</p>
  </div>
 </section>
 
@@ -327,7 +337,8 @@ html.js .s.on .table .pola{animation:drop .9s cubic-bezier(.2,.9,.3,1.1) forward
  <div class="r" style="--d:.45"><a class="go" href="/">Get started</a></div>
 </section>
 
-<div class="motes" id="motes" aria-hidden="true"></div>
+<audio id="music" src="memories-490341571042992/silent-night.mp3" loop preload="auto"></audio>
+<button type="button" class="snd" id="snd" aria-pressed="true" aria-label="Music" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
 <nav class="nav" aria-label="Story controls">
  <button type="button" id="prev" aria-label="Previous">‹</button>
  <span class="tap" id="tap">Tap to continue</span>
@@ -383,9 +394,18 @@ html.js .s.on .table .pola{animation:drop .9s cubic-bezier(.2,.9,.3,1.1) forward
     live.textContent = s.getAttribute('aria-label');
   };
 
+  const music = document.getElementById('music');
+  const snd = document.getElementById('snd');
+  const play = () => { music.volume = 0.8; music.play().then(() => { snd.hidden = false; }).catch(() => { snd.hidden = false; snd.setAttribute('aria-pressed', 'false'); }); };
+  snd.addEventListener('click', e => {
+    e.stopPropagation();
+    if (music.paused) { music.play().catch(() => {}); snd.setAttribute('aria-pressed', 'true'); }
+    else { music.pause(); snd.setAttribute('aria-pressed', 'false'); }
+  });
   const open = () => {
     if (opened) return show(1);
     opened = true;
+    play();
     gift.classList.add('open');
     setTimeout(() => show(1), still ? 0 : 1300);
   };
@@ -396,12 +416,12 @@ html.js .s.on .table .pola{animation:drop .9s cubic-bezier(.2,.9,.3,1.1) forward
   next.addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
   prev.addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
   document.addEventListener('click', e => {
-    if (e.target.closest('a,button,.letter')) return;
+    if (e.target.closest('a,button,.letter,.car,.cnav')) return;
     if (cur === 0) return open();
     if (e.clientX < innerWidth / 3) show(cur - 1); else show(cur + 1);
   });
   let x0 = null, y0 = null;
-  addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
+  addEventListener('touchstart', e => { if (e.target.closest('.car,.letter')) { x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive: true});
   addEventListener('touchend', e => {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
@@ -410,17 +430,40 @@ html.js .s.on .table .pola{animation:drop .9s cubic-bezier(.2,.9,.3,1.1) forward
       if (dx < 0) cur === 0 ? open() : show(cur + 1); else show(cur - 1);
     }
   }, {passive: true});
+  // photo carousel
+  const car = document.getElementById('car');
+  const slides = [...car.children];
+  const ccount = document.getElementById('ccount');
+  let ci = 0, auto = null, touched = false;
+  const goTo = i => {
+    ci = (i + slides.length) % slides.length;
+    const sl = slides[ci];
+    car.scrollTo({left: sl.offsetLeft - (car.clientWidth - sl.clientWidth) / 2, behavior: still ? 'auto' : 'smooth'});
+  };
+  car.addEventListener('scroll', () => {
+    const mid = car.scrollLeft + car.clientWidth / 2;
+    let best = 0, bd = Infinity;
+    slides.forEach((sl, j) => { const d = Math.abs(sl.offsetLeft + sl.clientWidth / 2 - mid); if (d < bd) { bd = d; best = j; } });
+    ci = best; ccount.textContent = (ci + 1) + ' / ' + slides.length;
+  }, {passive: true});
+  const stopAuto = () => { touched = true; clearInterval(auto); auto = null; };
+  ['pointerdown', 'touchstart', 'wheel'].forEach(t => car.addEventListener(t, stopAuto, {passive: true}));
+  document.getElementById('cprev').addEventListener('click', e => { e.stopPropagation(); stopAuto(); goTo(ci - 1); });
+  document.getElementById('cnext').addEventListener('click', e => { e.stopPropagation(); stopAuto(); goTo(ci + 1); });
+  car.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.stopPropagation(); stopAuto(); goTo(ci + (e.key === 'ArrowRight' ? 1 : -1)); }
+  });
+  new MutationObserver(() => {
+    const on = S[5].classList.contains('on');
+    if (on && !auto && !touched && !still) auto = setInterval(() => { if (ci < slides.length - 1) goTo(ci + 1); else clearInterval(auto); }, 3600);
+    if (!on && auto) { clearInterval(auto); auto = null; }
+  }).observe(S[5], {attributes: true, attributeFilter: ['class']});
+
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') cur === 0 ? open() : show(cur + 1);
     if (e.key === 'ArrowLeft') show(cur - 1);
   });
 
-  if (!still) {
-    document.getElementById('motes').innerHTML = Array.from({length: 16}, () => {
-      const x = Math.random() * 100, d = 14 + Math.random() * 16, w = 6 + Math.random() * 18;
-      return `<i style="left:${x}%;bottom:-${w}px;width:${w}px;height:${w}px;opacity:${(0.15 + Math.random() * 0.3).toFixed(2)};animation-duration:${d}s;animation-delay:-${(Math.random() * d).toFixed(1)}s"></i>`;
-    }).join('');
-  }
 }
 </script>
 </body>
