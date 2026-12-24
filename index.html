@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyons Family Chat setup</title>
+<meta name="claude:search" content="A step-by-step setup guide for joining a family's private chat server with the Mattermost app on iPhone, Android or a computer. Readers pick their device, install the app, connect to the server, reset their password by email and sign in. Clean navy and blue design with drawn app screens, like an app onboarding or help-center page.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1e325c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e325c'/%3E%3Cpath d='M8 9h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4H8a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10151f);--soft:light-dark(#f2f5fa,#182031);--line:light-dark(#d9dfea,#2c3650);--ink:light-dark(#1f2430,#e8ebf2);--mute:light-dark(#4f5868,#aab3c5);--navy:#1e325c;--blue:light-dark(#1c58d9,#3b72ea);--link:light-dark(#1c58d9,#8aaaf2);--red:light-dark(#b8383b,#f08a8c);--redbg:light-dark(#fdeeee,#3a1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports (font:-apple-system-body){html{font:-apple-system-body}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.0625rem;line-height:1.55;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1000px;margin-inline:auto}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em}
+a{color:var(--link)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+b.ui{font-weight:700;color:var(--ink)}
+p,li,summary{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:6px}
+svg{max-width:100%;height:auto;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.05rem}
+.brand small{display:block;font-weight:400;opacity:.8;font-size:.9rem}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;margin-top:clamp(24px,4vw,48px)}
+.hero h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.05;letter-spacing:-.01em}
+.hero p{font-size:1.15rem;max-width:34em;color:#dfe6f5}
+.need{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:20px 0 0;list-style:none}
+.need li{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-size:.95rem}
+.hero figure{margin:0;justify-self:center;width:min(100%,300px)}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}.hero figure{width:min(55%,190px)}}
+</style>
+<header class="top band">
+ <div class="wrap">
+  <div class="brand">
+   <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff" opacity=".14"/><path d="M8 9h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4H8a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="11.5" cy="15.5" r="1.6" fill="#1e325c"/><circle cx="16" cy="15.5" r="1.6" fill="#1e325c"/><circle cx="20.5" cy="15.5" r="1.6" fill="#1e325c"/></svg>
+   <span>Lyons Family Chat<small>The Parentals</small></span>
+  </div>
+  <div class="hero">
+   <div>
+    <h1>Welcome to the new family chat!</h1>
+    <p>We've moved off Slack to our own chat. Your account is already set up, and your old messages, channels and profile picture are waiting for you. This takes about 5 minutes.</p>
+    <ul class="need" aria-label="What you'll need">
+     <li>Your phone or computer</li>
+     <li>The email you used on Slack</li>
+     <li>About 5 minutes</li>
+    </ul>
+   </div>
+   <figure>
+    <svg viewBox="0 0 240 470" role="img" aria-labelledby="h-t">
+     <title id="h-t">Drawing of a phone showing the family chat's channel list</title>
+     <rect x="4" y="4" width="232" height="462" rx="36" fill="#0d1526"/>
+     <rect x="14" y="14" width="212" height="442" rx="27" fill="#1e325c"/>
+     <rect x="90" y="24" width="60" height="16" rx="8" fill="#0d1526"/>
+     <text x="32" y="78" fill="#fff" font-size="19" font-weight="700" font-family="system-ui,sans-serif">The Parentals</text>
+     <rect x="32" y="94" width="176" height="30" rx="8" fill="#fff" opacity=".12"/>
+     <text x="44" y="114" fill="#fff" opacity=".7" font-size="12" font-family="system-ui,sans-serif">Find channels...</text>
+     <text x="32" y="152" fill="#fff" opacity=".6" font-size="11" font-weight="700" font-family="system-ui,sans-serif">CHANNELS</text>
+     <g font-family="system-ui,sans-serif" font-size="15" fill="#fff">
+      <text x="32" y="182"># family</text>
+      <rect x="182" y="168" width="26" height="18" rx="9" fill="#d24b4e"/><text x="195" y="181" font-size="11" font-weight="700" text-anchor="middle">3</text>
+      <text x="32" y="212" font-weight="700"># recipes</text>
+      <text x="32" y="242" opacity=".75"># photos</text>
+      <text x="32" y="272" opacity=".75"># calendar</text>
+     </g>
+     <text x="32" y="312" fill="#fff" opacity=".6" font-size="11" font-weight="700" font-family="system-ui,sans-serif">DIRECT MESSAGES</text>
+     <g font-family="system-ui,sans-serif" font-size="15" fill="#fff">
+      <circle cx="42" cy="337" r="10" fill="#5d89ea"/><text x="42" y="342" text-anchor="middle" font-size="11" font-weight="700">H</text>
+      <text x="60" y="342">Hector</text>
+      <circle cx="42" cy="369" r="10" fill="#3db887"/><text x="42" y="374" text-anchor="middle" font-size="11" font-weight="700">M</text>
+      <text x="60" y="374" opacity=".75">Mom</text>
+     </g>
+     <rect x="14" y="400" width="212" height="56" rx="0" fill="#192a4d"/>
+     <path d="M14 400h212v29a27 27 0 0 1-27 27H41a27 27 0 0 1-27-27z" fill="#192a4d"/>
+     <g fill="#fff" opacity=".85"><circle cx="64" cy="426" r="7"/><rect x="113" y="419" width="14" height="14" rx="3" opacity=".5"/><circle cx="176" cy="426" r="7" opacity=".5"/></g>
+    </svg>
+   </figure>
+  </div>
+ </div>
+</header>
+
+<style>
+.pick{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.pick .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pick span{font-weight:600;margin-inline-end:4px}
+.pick button{font:inherit;font-size:1rem;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+@media(max-width:520px){.pick span{width:100%}.pick button{flex:1 1 auto;padding:0 12px}}
+html[data-dev=ios] .v:not(.ios),html[data-dev=android] .v:not(.android),html[data-dev=pc] .v:not(.pc){display:none}
+html[data-dev] .for{display:none}
+.for{font-weight:700;color:var(--mute);margin:18px 0 4px}
+</style>
+<nav class="pick band" aria-label="Choose your device" style="padding-block:12px">
+ <div class="wrap">
+  <span id="pick-l">I'm setting up on:</span>
+  <button type="button" id="d-ios" data-dev="ios" aria-pressed="false">iPhone or iPad</button>
+  <button type="button" id="d-android" data-dev="android" aria-pressed="false">Android</button>
+  <button type="button" id="d-pc" data-dev="pc" aria-pressed="false">Computer</button>
+ </div>
+</nav>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.step{counter-increment:s;padding-block:clamp(28px,5vw,48px);border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step h2{display:flex;align-items:center;gap:14px;font-size:clamp(1.45rem,4vw,1.9rem)}
+.step h2::before{content:counter(s);flex:none;width:2.4em;height:2.4em;font-size:.62em;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+:root[data-theme=dark] .step h2::before{background:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .step h2::before{background:var(--blue)}}
+.body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.body.one{grid-template-columns:minmax(0,1fr)}
+.body figure{margin:0;justify-self:center;width:min(100%,280px)}
+@media(max-width:760px){.body{grid-template-columns:minmax(0,1fr)}.body figure{width:min(75%,240px)}.fig-first figure{order:-1}}
+.body ol{padding-inline-start:1.3em;margin:.4em 0}
+.body li{margin-block:.55em}
+.body p{margin:.5em 0}
+.store{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem;margin:6px 8px 6px 0}
+.store svg{width:22px;height:22px}
+.field{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.field .k{width:100%;font-size:.9rem;color:var(--mute);font-weight:600}
+.field code{flex:1 1 13em;font-family:inherit;font-size:1.15rem;font-weight:700;color:var(--ink)}
+.field button{font:inherit;font-size:1rem;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:var(--link);cursor:pointer}
+.field button.done{background:var(--blue);color:#fff}
+.note{background:var(--soft);border-radius:12px;padding:12px 16px;margin:14px 0;color:var(--ink)}
+.big{background:var(--redbg);border:2px solid var(--red);border-radius:14px;padding:16px 18px;margin:18px 0}
+.big h3{color:var(--red);font-size:1.25rem;margin:0 0 .4em}
+.big p{margin:.4em 0}
+.ok{font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<main class="band" style="padding-top:8px">
+ <div class="wrap">
+ <ol class="steps">
+
+  <li class="step" id="install">
+   <div>
+    <h2>Get the Mattermost app</h2>
+    <div class="body one">
+     <div>
+      <p>Our chat runs on free software called Mattermost. You'll download its app once, then connect it to our family server.</p>
+      <div class="v ios">
+       <p class="for">On iPhone or iPad</p>
+       <a class="store" href="https://apps.apple.com/app/mattermost/id1257222717"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M12 3v11m0 0-4-4m4 4 4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Open the App Store</a>
+       <p>Tap <b class="ui">Get</b>. The app is called <b class="ui">Mattermost</b>, made by Mattermost, Inc.</p>
+      </div>
+      <div class="v android">
+       <p class="for">On Android</p>
+       <a class="store" href="https://play.google.com/store/apps/details?id=com.mattermost.rn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M12 3v11m0 0-4-4m4 4 4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Open Google Play</a>
+       <p>Tap <b class="ui">Install</b>. The app is called <b class="ui">Mattermost</b>, made by Mattermost, Inc. (not "Mattermost Beta").</p>
+      </div>
+      <div class="v pc">
+       <p class="for">On a computer</p>
+       <div class="os">
+        <div>
+         <h3>Windows PC</h3>
+         <a class="store" href="https://apps.microsoft.com/detail/xp8br8mh3lpklt"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M12 3v11m0 0-4-4m4 4 4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Open the Microsoft Store</a>
+         <p>Click <b class="ui">Get</b> (it may say <b class="ui">Install</b>). If it asks, let it open the Microsoft Store app. The app is made by Mattermost, Inc.</p>
+        </div>
+        <div>
+         <h3>Mac</h3>
+         <a class="store" href="https://apps.apple.com/app/id1614666244"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" d="M12 3v11m0 0-4-4m4 4 4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Open the Mac App Store</a>
+         <p>Click <b class="ui">Get</b>, then <b class="ui">Install</b>. It's called <b class="ui">Mattermost Desktop</b>.</p>
+        </div>
+       </div>
+       <style>
+        .os{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:12px 0}
+        .os>div{background:var(--soft);border-radius:14px;padding:16px 18px}
+        .os h3{font-size:1.2rem;margin:0 0 .3em}
+        .os p{margin:.4em 0 0}
+        html[data-os=mac] .os>div:last-child{order:-1}
+       </style>
+       <p class="note">Rather not install anything? Open <a href="https://mattermost.lyons.page">mattermost.lyons.page</a> in your web browser, then skip to <a href="#password">step 3</a>.</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </li>
+
+  <li class="step" id="connect">
+   <div>
+    <h2>Connect to the family server</h2>
+    <div class="body">
+     <div>
+      <div class="v ios android">
+       <p class="for">On a phone or tablet</p>
+       <ol>
+        <li>Open the Mattermost app. If you see welcome slides, tap <b class="ui">Sign in</b>.</li>
+        <li>If it asks to send you notifications, tap <b class="ui">Allow</b>. That's how you'll know when family posts.</li>
+        <li>Fill in the two boxes:</li>
+       </ol>
+      </div>
+      <div class="v pc">
+       <p class="for">On a computer</p>
+       <ol>
+        <li>Open Mattermost and click <b class="ui">Get started</b>.</li>
+        <li>Fill in the two boxes:</li>
+       </ol>
+      </div>
+      <div class="field">
+       <span class="k"><span class="v ios android">Enter Server URL</span><span class="v pc">Server URL</span></span>
+       <code id="url">https://mattermost.lyons.page</code>
+       <button type="button" id="c-url" data-copy="https://mattermost.lyons.page" aria-label="Copy server address">Copy</button>
+      </div>
+      <div class="field">
+       <span class="k"><span class="v ios android">Display Name</span><span class="v pc">Server display name</span></span>
+       <code id="name">The Parentals</code>
+       <button type="button" id="c-name" data-copy="The Parentals" aria-label="Copy display name">Copy</button>
+      </div>
+      <p>Then <span class="v ios android">tap</span><span class="v pc">click</span> <b class="ui">Connect</b>.</p>
+      <p class="note">Type the address exactly, including <code>https://</code>. Or tap <b>Copy</b>, then press and hold in the box and choose <b>Paste</b>.</p>
+     </div>
+     <figure>
+      <svg viewBox="0 0 240 470" role="img" aria-labelledby="c-t">
+       <title id="c-t">Drawing of the app's Connect to your server screen, with the server URL and display name filled in and the Connect button</title>
+       <rect x="4" y="4" width="232" height="462" rx="36" fill="#0d1526"/>
+       <rect x="14" y="14" width="212" height="442" rx="27" fill="#fff"/>
+       <rect x="90" y="24" width="60" height="16" rx="8" fill="#0d1526"/>
+       <g font-family="system-ui,sans-serif">
+        <text x="30" y="110" font-size="22" font-weight="700" fill="#1e325c">Connect to</text>
+        <text x="30" y="138" font-size="22" font-weight="700" fill="#1e325c">your server</text>
+        <rect x="30" y="176" width="180" height="50" rx="8" fill="#fff" stroke="#1c58d9" stroke-width="2"/>
+        <rect x="40" y="168" width="96" height="14" fill="#fff"/>
+        <text x="44" y="179" font-size="11" fill="#1c58d9">Enter Server URL</text>
+        <text x="40" y="206" font-size="11" fill="#1f2430">https://mattermost.lyons.page</text>
+        <rect x="30" y="248" width="180" height="50" rx="8" fill="#fff" stroke="#9aa4b6" stroke-width="1.5"/>
+        <rect x="40" y="240" width="72" height="14" fill="#fff"/>
+        <text x="44" y="251" font-size="11" fill="#5b6475">Display Name</text>
+        <text x="42" y="278" font-size="14" fill="#1f2430">The Parentals</text>
+        <rect x="30" y="326" width="180" height="48" rx="8" fill="#1c58d9"/>
+        <text x="120" y="356" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Connect</text>
+       </g>
+      </svg>
+     </figure>
+    </div>
+   </div>
+  </li>
+
+  <li class="step" id="password">
+   <div>
+    <h2>Make your new password</h2>
+    <div class="body fig-first">
+     <div>
+      <p>Your old Slack password won't work here, so you'll set a new one by email.</p>
+      <ol>
+       <li><span class="v ios android">Tap</span><span class="v pc">Click</span> <b class="ui">Forgot your password?</b>, just under the Password box.</li>
+       <li>Enter the <b>email address you used on Slack</b>, then <span class="v ios android">tap</span><span class="v pc">click</span> <b class="ui">Reset Your Password</b><span class="v pc"> (or <b class="ui">Reset my password</b> in a web browser)</span>.</li>
+       <li>Open your email. Look for a message from <b>no-reply@mail.lyons.page</b> with the subject <b>Reset your password</b>. Not there after 5 minutes? Check your <b>Spam</b> or <b>Junk</b> folder.</li>
+       <li><span class="v ios android">Tap</span><span class="v pc">Click</span> <b class="ui">Reset Password</b> in the email. A <b class="ui">Password Reset</b> page opens in your web browser. (The link works for 24 hours.)</li>
+      </ol>
+      <div class="big" role="note" aria-labelledby="save-h">
+       <h3 id="save-h">Save your new password before you type it</h3>
+       <p>The Mattermost app usually won't offer to fill in your password for you, so you'll need it again in a minute.</p>
+       <p>Pick something with <b>at least 14 characters</b>. Four random words are easy to remember, like <i>maple trumpet river socks</i> (but don't use that one).</p>
+       <p>Write it down, or save it in your password manager or a note, then type or paste it in.</p>
+      </div>
+      <ol start="5">
+       <li>Type your new password in the <b class="ui">Password</b> box and <span class="v ios android">tap</span><span class="v pc">click</span> <b class="ui">Change my password</b>.</li>
+       <li>You'll see <span class="ok">"Password updated successfully."</span> You're ready to sign in.</li>
+      </ol>
+     </div>
+     <figure>
+      <svg viewBox="0 0 240 470" role="img" aria-labelledby="p-t">
+       <title id="p-t">Drawing of the app's log-in screen with Forgot your password? circled, just under the Password box</title>
+       <rect x="4" y="4" width="232" height="462" rx="36" fill="#0d1526"/>
+       <rect x="14" y="14" width="212" height="442" rx="27" fill="#fff"/>
+       <rect x="90" y="24" width="60" height="16" rx="8" fill="#0d1526"/>
+       <g font-family="system-ui,sans-serif">
+        <text x="30" y="104" font-size="13" fill="#5b6475">The Parentals</text>
+        <text x="30" y="132" font-size="24" font-weight="700" fill="#1e325c">Log In</text>
+        <rect x="30" y="160" width="180" height="48" rx="8" fill="#fff" stroke="#9aa4b6" stroke-width="1.5"/>
+        <text x="44" y="189" font-size="13" fill="#5b6475">Email or Username</text>
+        <rect x="30" y="222" width="180" height="48" rx="8" fill="#fff" stroke="#9aa4b6" stroke-width="1.5"/>
+        <text x="44" y="251" font-size="13" fill="#5b6475">Password</text>
+        <ellipse cx="120" cy="297" rx="88" ry="21" fill="none" stroke="#d24b4e" stroke-width="3"/>
+        <text x="120" y="302" font-size="13" font-weight="700" fill="#1c58d9" text-anchor="middle">Forgot your password?</text>
+        <rect x="30" y="336" width="180" height="48" rx="8" fill="#1c58d9" opacity=".45"/>
+        <text x="120" y="365" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Log In</text>
+       </g>
+      </svg>
+      <svg viewBox="0 0 240 200" role="img" aria-labelledby="e-t" style="margin-top:18px">
+       <title id="e-t">Drawing of the reset email from no-reply@mail.lyons.page, with a Reset Password button</title>
+       <rect x="2" y="2" width="236" height="196" rx="16" fill="#fff" stroke="#c9d1df" stroke-width="2"/>
+       <g font-family="system-ui,sans-serif">
+        <circle cx="30" cy="34" r="13" fill="#1e325c"/><path d="M23 30h14v9H23z M23 30l7 5 7-5" fill="none" stroke="#fff" stroke-width="1.6"/>
+        <text x="52" y="31" font-size="11" fill="#5b6475">no-reply@mail.lyons.page</text>
+        <text x="52" y="46" font-size="13" font-weight="700" fill="#1f2430">Reset your password</text>
+        <line x1="18" y1="64" x2="222" y2="64" stroke="#e3e7ef"/>
+        <text x="120" y="98" font-size="16" font-weight="700" fill="#1e325c" text-anchor="middle">Reset Your Password</text>
+        <rect x="60" y="120" width="120" height="40" rx="8" fill="#1c58d9"/>
+        <text x="120" y="145" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">Reset Password</text>
+       </g>
+      </svg>
+     </figure>
+    </div>
+   </div>
+  </li>
+
+  <li class="step" id="signin">
+   <div>
+    <h2>Sign in</h2>
+    <div class="body one">
+     <div>
+      <div class="v ios android">
+       <p class="for">On a phone or tablet</p>
+       <ol>
+        <li>Switch back to the <b>Mattermost app</b>. (If the browser page shows its own log-in screen, you can ignore it.)</li>
+        <li>If you still see <b class="ui">Reset Link Sent</b>, tap <b class="ui">Return to Log In</b>.</li>
+        <li>Enter your email (or your old Slack username) and your new password, then tap <b class="ui">Log In</b>.</li>
+       </ol>
+      </div>
+      <div class="v pc">
+       <p class="for">On a computer</p>
+       <ol>
+        <li>Go back to the Mattermost app, or the browser page if you're using the browser.</li>
+        <li>Enter your email (or your old Slack username) and your new password, then click <b class="ui">Log In</b>.</li>
+       </ol>
+      </div>
+      <p class="note"><b>You're in!</b> Your channels, old messages and photos from Slack are all there. Scroll up in any channel to see older messages.</p>
+     </div>
+    </div>
+   </div>
+  </li>
+
+  <li class="step" id="hector">
+   <div>
+    <h2>Say hi to Hector</h2>
+    <div class="body">
+     <div>
+      <p>Hector is the family's helper bot. He runs on our own server, and you can ask him things in a private message.</p>
+      <div class="v ios android">
+       <p class="for">On a phone or tablet</p>
+       <ol>
+        <li>Tap the <b class="ui">+</b> button at the top of your channel list, then <b class="ui">Open a Direct Message</b>.</li>
+        <li>Type <b>hector</b>, tap his name, then tap <b class="ui">Start Conversation</b>.</li>
+        <li>Say hi, or ask him anything.</li>
+       </ol>
+      </div>
+      <div class="v pc">
+       <p class="for">On a computer</p>
+       <ol>
+        <li>Click the <b class="ui">+</b> next to <b class="ui">Direct Messages</b> in the left sidebar.</li>
+        <li>Type <b>hector</b>, pick his name, then click <b class="ui">Go</b>.</li>
+        <li>Say hi, or ask him anything.</li>
+       </ol>
+      </div>
+      <p>In a family channel, type <b>@hector</b> at the start of a message to bring him in. Everyone in that channel will see his answer.</p>
+     </div>
+     <!-- HECTOR ABILITIES: update this list as Hector learns new things. -->
+     <div class="can">
+      <h3>What Hector can do right now</h3>
+      <ul>
+       <li><b>Answer everyday questions:</b> recipes, homework, how-tos, help writing a card.</li>
+       <li><b>Look things up online</b> for anything current, like store hours or the weather.</li>
+       <li><b>Find old family messages</b>, like "When did we go to Bear Lake?", with links to the original messages.</li>
+       <li><b>Look at a photo</b> you send him and tell you what's in it.</li>
+      </ul>
+     </div>
+     <style>
+      .can{background:var(--soft);border-radius:14px;padding:16px 20px}
+      .can h3{font-size:1.15rem}
+      .can ul{padding-inline-start:1.2em;margin:0}
+      .can li{margin-block:.5em}
+     </style>
+    </div>
+   </div>
+  </li>
+ </ol>
+ </div>
+</main>
+
+<style>
+.help{background:var(--soft)}
+.help h2{font-size:clamp(1.5rem,4vw,2rem)}
+.help details{background:var(--bg);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+.help summary{cursor:pointer;padding:14px 18px;font-weight:700;min-height:48px;list-style-position:outside;margin-inline-start:1em}
+.help details>div{padding:0 18px 14px}
+.help details p{margin:.4em 0}
+.contact{margin-top:22px;font-size:1.15rem}
+</style>
+<section class="help band" aria-labelledby="help-h">
+ <div class="wrap">
+  <h2 id="help-h">Stuck? Try these</h2>
+  <details>
+   <summary>The reset email never came</summary>
+   <div><p>Wait a few minutes and check your Spam or Junk folder. Make sure you typed the same email address you used on Slack. Then try <b class="ui">Forgot your password?</b> once more. Still nothing? Contact Lincoln.</p></div>
+  </details>
+  <details>
+   <summary>I don't remember which email I used on Slack</summary>
+   <div><p>Contact Lincoln and he'll look it up.</p></div>
+  </details>
+  <details>
+   <summary>It says "The email and password combination is incorrect"</summary>
+   <div><p>Use your <b>new</b> password, not your old Slack one. Check for a capital letter at the start (phones add one on their own). If it still won't work, set a new password again from step 3.</p></div>
+  </details>
+  <details>
+   <summary>It won't accept my new password</summary>
+   <div><p>It needs at least 14 characters. Four or five ordinary words with spaces between them work well.</p></div>
+  </details>
+  <details>
+   <summary>The app can't connect to the server</summary>
+   <div><p>Check that the address is exactly <code>https://mattermost.lyons.page</code> with no extra spaces, and that you're online. Then tap <b class="ui">Connect</b> again.</p></div>
+  </details>
+  <p class="contact"><b>Still stuck?</b> Contact Lincoln. He set this up and is happy to help.</p>
+ </div>
+</section>
+
+<style>
+.foot{background:var(--navy);color:#d7dff0;font-size:.95rem}
+.foot p{margin:.3em 0;max-width:60em}
+.foot a{color:#fff}
+</style>
+<footer class="foot band">
+ <div class="wrap">
+  <p><b style="color:#fff">Lyons Family Chat</b> · Server address: <a href="https://mattermost.lyons.page">mattermost.lyons.page</a></p>
+  <p>Our chat runs on Mattermost, open-source chat software. This guide was made by our family and isn't from, or affiliated with, Mattermost, Inc.</p>
+ </div>
+</footer>
+
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script>
+{
+  const root = document.documentElement;
+  const btns = [...document.querySelectorAll('.pick button')];
+  const live = document.getElementById('live');
+
+  const guess = () => {
+    const ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/Android/.test(ua)) return 'android';
+    return 'pc';
+  };
+  const setDev = (d, say) => {
+    root.dataset.dev = d;
+    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.dev === d)));
+    try { localStorage.setItem('dev', d); } catch (e) {}
+    if (say) live.textContent = 'Showing steps for ' + btns.find(b => b.dataset.dev === d).textContent;
+  };
+  if (/Macintosh/.test(navigator.userAgent)) root.dataset.os = 'mac';
+  let saved = null;
+  try { saved = localStorage.getItem('dev'); } catch (e) {}
+  setDev(['ios', 'android', 'pc'].includes(saved) ? saved : guess(), false);
+  btns.forEach(b => b.addEventListener('click', () => setDev(b.dataset.dev, true)));
+
+  document.querySelectorAll('[data-copy]').forEach(b => {
+    b.addEventListener('click', async () => {
+      const text = b.dataset.copy;
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+        const r = document.createRange();
+        r.selectNodeContents(b.previousElementSibling);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { ok = document.execCommand('copy'); } catch (e2) {}
+      }
+      b.textContent = ok ? 'Copied' : 'Selected';
+      b.classList.toggle('done', ok);
+      live.textContent = ok ? 'Copied ' + text : 'Text selected. Copy it from the menu.';
+      setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 2500);
+    });
+  });
+}
+</script>
+</body>
+</html>
