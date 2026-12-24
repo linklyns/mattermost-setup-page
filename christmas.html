@@ -196,6 +196,7 @@ html.js .s.on .home .win{animation:flick 3.5s ease-in-out infinite}
 .row .who{margin-left:auto;font-size:.85rem;color:#2f5d4b;font-weight:600}
 .row .claim{margin-left:auto;font-size:.8rem;font-weight:700;color:#fbf4ea;background:#2f5d4b;border-radius:999px;padding:5px 12px}
 .foot{font-size:.82rem;color:#7a6d5f;padding-top:2px}
+.soon{display:inline-block;width:auto!important;margin:0 0 .7em!important;padding:4px 12px;border-radius:999px;border:1px solid rgba(251,244,234,.35);color:var(--ink);font-size:.85rem;font-weight:600}
 html.js .seq>*{opacity:0;transform:translateY(8px)}
 html.js .s.on .seq>*{animation:rise .5s ease-out forwards}
 .typing{display:inline-flex;gap:4px;padding:12px;border-radius:16px;background:#efe6da;width:max-content}
@@ -212,7 +213,7 @@ html.js .s.on .seq>.typing{animation:rise .3s ease-out forwards,gone .25s ease-i
  <div class="card r" role="img" aria-label="An example chat with Hector, the family helper, answering questions about a family trip">
   <div class="seq" style="display:grid;gap:9px">
    <div class="hd"><span class="av">H</span>Hector<small>Family helper</small></div>
-   <!-- PLACEHOLDER: example answers until Hector's search works -->
+   <!-- Example chat; swap in real Hector answers if wanted -->
    <div class="b me" style="animation-delay:.6s">When did we go to Heber Valley this year?</div>
    <div class="typing" style="animation-delay:1.2s,2.4s"><i></i><i></i><i></i></div>
    <div class="b" style="animation-delay:2.6s">At the end of August!<a>See the messages ›</a></div>
@@ -222,7 +223,7 @@ html.js .s.on .seq>.typing{animation:rise .3s ease-out forwards,gone .25s ease-i
  </div>
  <div>
   <h2 class="r" style="--d:.2">Ask about any memory.</h2>
-  <p class="r" style="--d:.4">Hector, our family helper, is learning to search all eight years of messages, so you can ask about a moment and he'll bring it right back.</p>
+  <p class="r" style="--d:.4">Hector, our family helper, can search all eight years of messages. Ask about a moment and he'll bring it right back.</p>
  </div>
 </section>
 
@@ -270,7 +271,7 @@ html.js .s.on .seq>.typing{animation:rise .3s ease-out forwards,gone .25s ease-i
 
 <!-- 6 · Calendar -->
 <section class="s" id="s6" aria-label="Family calendar" style="--bg:linear-gradient(180deg,#101f1a 0%,#1d3a2e 100%);--gy:26%">
- <div class="card r" role="img" aria-label="An example of the family calendar in the chat, with upcoming dinners and events, synced with Google Calendar">
+ <div class="card r" role="img" aria-label="A preview of the planned family calendar in the chat, with upcoming dinners and events, synced with Google Calendar">
   <div class="seq" style="display:grid;gap:9px">
    <div class="hd">Family calendar<small>This month</small></div>
    <div class="row" style="animation-delay:.5s"><div class="d"><small>SUN</small><b>28</b></div><div class="n">Sunday dinner<span>5:00 PM · 12 coming</span></div></div>
@@ -280,14 +281,15 @@ html.js .s.on .seq>.typing{animation:rise .3s ease-out forwards,gone .25s ease-i
   </div>
  </div>
  <div>
+  <p class="soon r">Coming soon</p>
   <h2 class="r" style="--d:.2">Everyone's plans, in one place.</h2>
-  <p class="r" style="--d:.4">A family calendar right in the chat that stays in sync with our Google Calendar, so nobody misses a thing.</p>
+  <p class="r" style="--d:.4">Next, I'm adding a family calendar right in the chat that stays in sync with our Google Calendar, so nobody misses a thing.</p>
  </div>
 </section>
 
 <!-- 7 · Sign-ups -->
 <section class="s" id="s7" aria-label="Dinner sign-ups" style="--bg:linear-gradient(180deg,#2a1b1a 0%,#38231f 100%);--lamp:rgba(246,170,120,.22);--gy:26%">
- <div class="card r" role="img" aria-label="An example dinner sign-up sheet in the chat, with some dishes claimed and Claim buttons on the open ones">
+ <div class="card r" role="img" aria-label="A preview of the planned dinner sign-up sheet in the chat, with some dishes claimed and Claim buttons on the open ones">
   <div class="seq" style="display:grid;gap:9px">
    <div class="hd">Sunday dinner sign-up<small>12 coming</small></div>
    <div class="row" style="animation-delay:.5s"><div class="n">Main dish</div><span class="who">✓ Mamma</span></div>
@@ -298,8 +300,9 @@ html.js .s.on .seq>.typing{animation:rise .3s ease-out forwards,gone .25s ease-i
   </div>
  </div>
  <div>
+  <p class="soon r">Coming soon</p>
   <h2 class="r" style="--d:.2">Planning a dinner? Easy.</h2>
-  <p class="r" style="--d:.4">Sign-up sheets and "when works for everyone?" polls, right in the chat. No more SignUpGenius.</p>
+  <p class="r" style="--d:.4">And after that, sign-up sheets and "when works for everyone?" polls, right in the chat, so we can finally retire SignUpGenius.</p>
  </div>
 </section>
 
