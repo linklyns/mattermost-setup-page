@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyons Family Chat tips</title>
+<meta name="claude:search" content="Short, friendly how-to tips for a family's private Mattermost chat, made for phones: how to share a video that's too big to attach, and how to make a quick poll. Clean navy and blue design with numbered steps and copyable commands, like a small help center.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1e325c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e325c'/%3E%3Cpath d='M8 9h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4H8a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10151f);--soft:light-dark(#f2f5fa,#182031);--line:light-dark(#d9dfea,#2c3650);--ink:light-dark(#1f2430,#e8ebf2);--mute:light-dark(#4f5868,#aab3c5);--navy:#1e325c;--blue:light-dark(#1c58d9,#3b72ea);--link:light-dark(#1c58d9,#8aaaf2);--red:light-dark(#b8383b,#f08a8c);--redbg:light-dark(#fdeeee,#3a1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports (font:-apple-system-body){html{font:-apple-system-body}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.0625rem;line-height:1.55;overflow-x:clip}
+.band{padding-block:clamp(28px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:820px;margin-inline:auto}
+h1,h2,h3{line-height:1.12;margin:0 0 .5em}
+a{color:var(--link)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.05em .35em;font-size:.95em}
+b.ui{font-weight:700;color:var(--ink)}
+p,li,summary,td{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:6px}
+svg{max-width:100%;height:auto;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.05rem;color:#fff;text-decoration:none}
+.brand small{display:block;font-weight:400;opacity:.8;font-size:.9rem}
+.top h1{font-size:clamp(2rem,6vw,3rem);line-height:1.05;letter-spacing:-.01em;margin-top:clamp(22px,4vw,40px)}
+.top p{font-size:1.15rem;max-width:34em;color:#dfe6f5;margin:.4em 0}
+.top a{color:#fff}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.jump a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:600}
+</style>
+<header class="top band">
+ <div class="wrap">
+  <a class="brand" href="https://mattermost-setup.lyons.page">
+   <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff" opacity=".14"/><path d="M8 9h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4H8a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="11.5" cy="15.5" r="1.6" fill="#1e325c"/><circle cx="16" cy="15.5" r="1.6" fill="#1e325c"/><circle cx="20.5" cy="15.5" r="1.6" fill="#1e325c"/></svg>
+   <span>Lyons Family Chat<small>The Parentals</small></span>
+  </a>
+  <h1>Tips for the family chat</h1>
+  <p>Quick how-tos for the things people ask about most. Not set up yet? Start with the <a href="https://mattermost-setup.lyons.page">setup guide</a>.</p>
+  <ul class="jump" id="jump" aria-label="Tips on this page"></ul>
+ </div>
+</header>
+
+<style>
+main{padding-top:8px}
+.tip{padding-block:clamp(30px,5vw,52px);border-bottom:1px solid var(--line)}
+.tip:last-child{border-bottom:0}
+.tip>h2{font-size:clamp(1.7rem,5vw,2.3rem)}
+.tip .lead{font-size:1.15rem;margin-top:0}
+.tip h3{font-size:1.25rem;margin-top:1.6em}
+.tip ol,.tip ul{padding-inline-start:1.4em;margin:.5em 0}
+.tip li{margin-block:.6em}
+.steps{counter-reset:n;list-style:none;padding:0!important}
+.steps>li{counter-increment:n;display:grid;grid-template-columns:2.3rem minmax(0,1fr);gap:12px;align-items:start;margin-block:14px!important}
+.steps>li::before{content:counter(n);width:2.1rem;height:2.1rem;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+:root[data-theme=dark] .steps>li::before{background:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .steps>li::before{background:var(--blue)}}
+.big{background:var(--redbg);border:2px solid var(--red);border-radius:14px;padding:14px 18px;margin:18px 0}
+.big h3{color:var(--red);font-size:1.2rem;margin:0 0 .3em}
+.big p{margin:.35em 0}
+.note{background:var(--soft);border-radius:12px;padding:12px 16px;margin:16px 0}
+.note p{margin:.35em 0}
+.cmd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.cmd code{flex:1 1 14em;background:none;border:0;padding:0;font-size:1.05rem;font-weight:700;color:var(--ink)}
+.cmd button{font:inherit;font-size:1rem;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:var(--link);cursor:pointer}
+.cmd button.done{background:var(--blue);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;list-style:none;padding:0!important;margin:14px 0!important}
+.facts li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0!important}
+.facts b{display:block;font-size:1.2rem}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opt{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.opt code{font-weight:700}
+.opt p{margin:.3em 0 0}
+.mock{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;max-width:420px}
+.mock .q{font-weight:700;margin-bottom:10px}
+.mock .row{display:flex;flex-wrap:wrap;gap:8px}
+.mock .btn{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:.95rem}
+.mock .btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
+.mock small{display:block;color:var(--mute);margin-top:10px}
+</style>
+<main class="band">
+ <div class="wrap">
+
+ <!-- ============================================================
+      TIPS: each tip is one <article class="tip" id="..." data-title="...">.
+      To add a tip, copy an article, give it a new id and data-title,
+      and put it where it should appear. The buttons at the top of the
+      page are made from data-title automatically.
+      ============================================================ -->
+
+ <article class="tip" id="big-video" data-title="Share a big video">
+  <h2>Share a big video</h2>
+  <p class="lead">Videos up to <b>100 MB</b> send the normal way. For bigger ones, up to <b>1 GB</b>, type <code>/bigvideo</code>.</p>
+
+  <div class="big" role="note">
+   <h3>Picked a video and nothing happened?</h3>
+   <p>If a video is over 100 MB, the app may seem to do nothing, or show a small message that files must be less than 100 MB.</p>
+   <p><b>That doesn't mean it can't be shared.</b> Use <code>/bigvideo</code> instead.</p>
+  </div>
+
+  <h3>On a phone</h3>
+  <ol class="steps">
+   <li><div>Open the channel where the video should go. Type <code>/bigvideo</code> and send it.</div></li>
+   <li><div>A message appears that only you can see. Tap <b class="ui">Upload a large video</b>.</div></li>
+   <li><div>It opens in your web browser. Tap <b class="ui">Choose a video</b> and pick your video.</div></li>
+   <li><div>Keep the page open and your phone awake until it says <b class="ui">Done</b>.</div></li>
+   <li><div>Go back to the app. The message changes to <b>"✅ Your video was posted."</b></div></li>
+  </ol>
+  <div class="cmd"><code>/bigvideo</code><button type="button" id="c-big" data-copy="/bigvideo" aria-label="Copy /bigvideo">Copy</button></div>
+
+  <ul class="facts" aria-label="Good to know">
+   <li><b>Up to 1 GB</b>per video</li>
+   <li><b>MP4, MOV, M4V, WebM or 3GP</b>video files</li>
+   <li><b>15 minutes</b>to start after typing /bigvideo</li>
+   <li><b>One video</b>per link</li>
+  </ul>
+
+  <div class="note">
+   <p><b>Got interrupted?</b> If your screen locked or the page closed, tap the same link again and choose the same video. It picks up where it stopped, or offers to start over.</p>
+   <p><b>Link expired?</b> Type <code>/bigvideo</code> again for a new one.</p>
+   <p><b>In a thread?</b> Type <code>/bigvideo</code> in the thread's reply box, and the video goes in that thread.</p>
+  </div>
+
+  <h3>On a computer</h3>
+  <p>In the desktop app or a web browser, just drag the video into the channel, or attach it with the paperclip as usual. Videos up to 1 GB work, and a progress box shows while it uploads.</p>
+
+  <h3>Make most videos small enough to send normally</h3>
+  <p>Recording in 1080p instead of 4K keeps most short clips under 100 MB, so they send the normal way.</p>
+  <ul>
+   <li><b>iPhone:</b> open <b class="ui">Settings</b> → <b class="ui">Camera</b> → <b class="ui">Record Video</b>, and choose <b class="ui">1080p HD at 30 fps</b>. That's about a minute and a half of video per 100 MB.</li>
+   <li><b>Android:</b> it depends on the phone. Open the <b class="ui">Camera</b> app's settings, look for <b>video size</b> or <b>resolution</b>, and choose <b>1080p</b> (sometimes called <b>FHD</b>).</li>
+  </ul>
+
+  <p>Not sure what to do? <b>Ask Hector.</b> Send him a message, or type <code>@hector</code> in a channel.</p>
+ </article>
+
+ <article class="tip" id="polls" data-title="Make a quick poll">
+  <h2>Make a quick poll</h2>
+  <p class="lead">Ask the family a question and let everyone tap an answer. Works on phones and computers.</p>
+
+  <h3>The easiest way: the poll form</h3>
+  <ol class="steps">
+   <li><div>In the channel, type <code>/poll</code> with nothing after it, and send it.</div></li>
+   <li><div>A <b class="ui">Create Poll</b> form opens. Fill in the <b class="ui">Question</b>, <b class="ui">Option 1</b> and <b class="ui">Option 2</b>. <b class="ui">Option 3</b> is optional.</div></li>
+   <li><div>Leave the other settings as they are, or see what they do below.</div></li>
+   <li><div>Tap <b class="ui">Create</b>. The poll appears in the channel.</div></li>
+  </ol>
+  <p>The form has room for three answers. For more, type the poll out instead.</p>
+
+  <h3>Type it out</h3>
+  <p>Type <code>/poll</code>, then the question in quotes, then each answer in quotes:</p>
+  <div class="cmd"><code>/poll "Pizza or tacos?" "Pizza" "Tacos"</code><button type="button" id="c-p1" data-copy='/poll "Pizza or tacos?" "Pizza" "Tacos"' aria-label="Copy the pizza or tacos example">Copy</button></div>
+  <p>For a yes-or-no question, leave out the answers. You'll get <b class="ui">Yes</b> and <b class="ui">No</b> buttons:</p>
+  <div class="cmd"><code>/poll "Game night Friday?"</code><button type="button" id="c-p2" data-copy='/poll "Game night Friday?"' aria-label="Copy the game night example">Copy</button></div>
+  <p>Give either no answers or at least two. Just one answer gets an error.</p>
+
+  <div class="mock" aria-hidden="true">
+   <div class="q">Pizza or tacos?</div>
+   <div class="row"><span class="btn">Pizza</span><span class="btn">Tacos</span><span class="btn p">Reset Your Vote</span></div>
+   <div class="row" style="margin-top:8px"><span class="btn">Add Option</span><span class="btn">End Poll</span><span class="btn">Delete Poll</span></div>
+   <small>What a poll looks like (example)</small>
+  </div>
+
+  <h3>Voting</h3>
+  <ul>
+   <li><b>Tap an answer</b> to vote. A note only you can see says <b>"Your vote has been counted."</b></li>
+   <li><b>Changed your mind?</b> Tap a different answer, and your vote moves there.</li>
+   <li><b>Take your vote back</b> with <b class="ui">Reset Your Vote</b>.</li>
+   <li>While the poll is open, it shows the total number of votes. Who voted for what shows when the poll ends.</li>
+  </ul>
+
+  <h3>If you made the poll</h3>
+  <p>Everyone sees these buttons, but only the person who made the poll can use them:</p>
+  <ul>
+   <li><b class="ui">Add Option</b>: add another answer.</li>
+   <li><b class="ui">End Poll</b>: close voting. It asks you to confirm. Then the poll shows the results and who voted for each answer, and a short note in the poll's thread says it has ended.</li>
+   <li><b class="ui">Delete Poll</b>: remove the poll completely. It asks you to confirm first.</li>
+  </ul>
+
+  <h3>Extra settings</h3>
+  <p>In the form, these are the switches and boxes under the answers. When typing a poll, add them at the end, after the last quote:</p>
+  <div class="opts">
+   <div class="opt"><code>--progress</code><p>Show how many votes each answer has while the poll is open. Form: <b class="ui">Progress</b>.</p></div>
+   <div class="opt"><code>--votes=2</code><p>Let everyone pick up to 2 answers. Use <code>--votes=0</code> for as many as they like. Form: <b class="ui">Number of Votes</b>. With more than one vote, tapping another answer adds a vote instead of moving it, and <b class="ui">Reset Your Votes</b> clears them all.</p></div>
+   <div class="opt"><code>--anonymous</code><p>Don't show who voted for what when the poll ends. Form: <b class="ui">Anonymous</b>.</p></div>
+   <div class="opt"><code>--public-add-option</code><p>Let everyone add answers, not just you. Form: <b class="ui">Public Add Option</b>.</p></div>
+   <div class="opt"><code>--anonymous-creator</code><p>Don't show who made the poll. Form: <b class="ui">Anonymous creator</b>.</p></div>
+  </div>
+  <p>For example, a "which nights work?" poll where everyone can pick several and see the counts:</p>
+  <div class="cmd"><code>/poll "Which nights work for dinner?" "Friday" "Saturday" "Sunday" --votes=0 --progress</code><button type="button" id="c-p3" data-copy='/poll "Which nights work for dinner?" "Friday" "Saturday" "Sunday" --votes=0 --progress' aria-label="Copy the dinner nights example">Copy</button></div>
+
+  <div class="big" role="note">
+   <h3>On an iPhone, two dashes can turn into one long dash</h3>
+   <p>iPhones often change <code>--</code> into "—" as you type, and then the poll says <b>"Unrecognized poll setting."</b> The easy fix is to use the poll form for settings. You can also tap <b>Copy</b> on an example above and paste it.</p>
+  </div>
+ </article>
+
+ <!-- ============ END OF TIPS ============ -->
+
+ </div>
+</main>
+
+<style>
+.help{background:var(--soft)}
+.help p{margin:.3em 0;font-size:1.1rem}
+.foot{background:var(--navy);color:#d7dff0;font-size:.95rem}
+.foot p{margin:.3em 0;max-width:60em}
+.foot a{color:#fff}
+</style>
+<section class="help band" aria-label="Help">
+ <div class="wrap">
+  <p><b>Still stuck?</b> Contact Lincoln. He set this up and is happy to help.</p>
+  <p>New to the chat? The <a href="https://mattermost-setup.lyons.page">setup guide</a> walks you through getting in.</p>
+ </div>
+</section>
+<footer class="foot band">
+ <div class="wrap">
+  <p><b style="color:#fff">Lyons Family Chat</b> · <a href="https://mattermost-setup.lyons.page">Setup guide</a> · Server: <a href="https://mattermost.lyons.page">mattermost.lyons.page</a></p>
+  <p>Our chat runs on Mattermost, open-source chat software. These tips were made by our family and aren't from, or affiliated with, Mattermost, Inc.</p>
+ </div>
+</footer>
+
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script>
+{
+  const live = document.getElementById('live');
+
+  // buttons at the top, one per tip
+  document.getElementById('jump').innerHTML = [...document.querySelectorAll('article.tip')]
+    .map(t => `<li><a href="#${t.id}">${t.dataset.title.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';')}</a></li>`).join('');
+
+  document.querySelectorAll('[data-copy]').forEach(b => {
+    b.addEventListener('click', async () => {
+      const text = b.dataset.copy;
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+        const r = document.createRange();
+        r.selectNodeContents(b.previousElementSibling);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { ok = document.execCommand('copy'); } catch (e2) {}
+      }
+      b.textContent = ok ? 'Copied' : 'Selected';
+      b.classList.toggle('done', ok);
+      live.textContent = ok ? 'Copied ' + text : 'Text selected. Copy it from the menu.';
+      setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 2500);
+    });
+  });
+}
+</script>
+</body>
+</html>
