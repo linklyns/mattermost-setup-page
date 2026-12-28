@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lyons Family Chat tips</title>
-<meta name="claude:search" content="Short, friendly how-to tips for a family's private Mattermost chat, made for phones: how to share a video that's too big to attach, and how to make a quick poll. Clean navy and blue design with numbered steps and copyable commands, like a small help center.">
+<meta name="claude:search" content="A small, searchable help center for a family's private Mattermost chat. Big tiles grouped by topic open one short tip at a time: sharing big videos, making and voting in polls, seeing only new messages and organizing channels. Navy and blue design with numbered steps and phone or computer tabs.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1e325c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e325c'/%3E%3Cpath d='M8 9h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4H8a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z' fill='%23fff'/%3E%3C/svg%3E">
+<!--ICON-->
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10151f);--soft:light-dark(#f2f5fa,#182031);--line:light-dark(#d9dfea,#2c3650);--ink:light-dark(#1f2430,#e8ebf2);--mute:light-dark(#4f5868,#aab3c5);--navy:#1e325c;--blue:light-dark(#1c58d9,#3b72ea);--link:light-dark(#1c58d9,#8aaaf2);--red:light-dark(#b8383b,#f08a8c);--redbg:light-dark(#fdeeee,#3a1d22)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10151f);--soft:light-dark(#f2f5fa,#182031);--line:light-dark(#d9dfea,#2c3650);--ink:light-dark(#1f2430,#e8ebf2);--mute:light-dark(#4f5868,#aab3c5);--navy:#1e325c;--blue:light-dark(#1c58d9,#3b72ea);--link:light-dark(#1c58d9,#8aaaf2);--tint:light-dark(#e8effc,#1c2a47)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 @supports (font:-apple-system-body){html{font:-apple-system-body}}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.0625rem;line-height:1.55;overflow-x:clip}
-.band{padding-block:clamp(28px,5vw,64px);padding-inline:max(5vw,16px)}
-.wrap{max-width:820px;margin-inline:auto}
-h1,h2,h3{line-height:1.12;margin:0 0 .5em}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:860px;margin-inline:auto}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}
 a{color:var(--link)}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:.05em .35em;font-size:.95em}
-b.ui{font-weight:700;color:var(--ink)}
-p,li,summary,td{overflow-wrap:anywhere}
-:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:6px}
-svg{max-width:100%;height:auto;display:block}
+b.ui{font-weight:700}
+p,li,summary{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:8px}
+svg{display:block}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -33,13 +33,13 @@ svg{max-width:100%;height:auto;display:block}
 
 <style>
 .top{background:var(--navy);color:#fff}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.05rem;color:#fff;text-decoration:none}
+.brand{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:1.05rem;color:#fff;text-decoration:none}
 .brand small{display:block;font-weight:400;opacity:.8;font-size:.9rem}
-.top h1{font-size:clamp(2rem,6vw,3rem);line-height:1.05;letter-spacing:-.01em;margin-top:clamp(22px,4vw,40px)}
-.top p{font-size:1.15rem;max-width:34em;color:#dfe6f5;margin:.4em 0}
-.top a{color:#fff}
-.jump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
-.jump a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:600}
+.top h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:clamp(18px,3vw,30px) 0 14px}
+.search{position:relative}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#5b6475;pointer-events:none}
+.search input{width:100%;font:inherit;font-size:1.1rem;min-height:56px;padding:0 16px 0 50px;border-radius:14px;border:0;background:#fff;color:#1f2430}
+.search input::placeholder{color:#6b7385}
 </style>
 <header class="top band">
  <div class="wrap">
@@ -47,214 +47,359 @@ svg{max-width:100%;height:auto;display:block}
    <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#fff" opacity=".14"/><path d="M8 9h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4H8a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" fill="#fff"/><circle cx="11.5" cy="15.5" r="1.6" fill="#1e325c"/><circle cx="16" cy="15.5" r="1.6" fill="#1e325c"/><circle cx="20.5" cy="15.5" r="1.6" fill="#1e325c"/></svg>
    <span>Lyons Family Chat<small>The Parentals</small></span>
   </a>
-  <h1>Tips for the family chat</h1>
-  <p>Quick how-tos for the things people ask about most. Not set up yet? Start with the <a href="https://mattermost-setup.lyons.page">setup guide</a>.</p>
-  <ul class="jump" id="jump" aria-label="Tips on this page"></ul>
+  <h1>Family chat tips</h1>
+  <div class="search" id="searchbox" hidden>
+   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+   <label class="sr" for="q">Search tips</label>
+   <input id="q" type="search" placeholder="Search, like video or poll" autocomplete="off" enterkeyhint="search">
+  </div>
  </div>
 </header>
 
 <style>
-main{padding-top:8px}
-.tip{padding-block:clamp(30px,5vw,52px);border-bottom:1px solid var(--line)}
-.tip:last-child{border-bottom:0}
-.tip>h2{font-size:clamp(1.7rem,5vw,2.3rem)}
-.tip .lead{font-size:1.15rem;margin-top:0}
-.tip h3{font-size:1.25rem;margin-top:1.6em}
-.tip ol,.tip ul{padding-inline-start:1.4em;margin:.5em 0}
-.tip li{margin-block:.6em}
-.steps{counter-reset:n;list-style:none;padding:0!important}
-.steps>li{counter-increment:n;display:grid;grid-template-columns:2.3rem minmax(0,1fr);gap:12px;align-items:start;margin-block:14px!important}
-.steps>li::before{content:counter(n);width:2.1rem;height:2.1rem;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
-:root[data-theme=dark] .steps>li::before{background:var(--blue)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .steps>li::before{background:var(--blue)}}
-.big{background:var(--redbg);border:2px solid var(--red);border-radius:14px;padding:14px 18px;margin:18px 0}
-.big h3{color:var(--red);font-size:1.2rem;margin:0 0 .3em}
-.big p{margin:.35em 0}
-.note{background:var(--soft);border-radius:12px;padding:12px 16px;margin:16px 0}
-.note p{margin:.35em 0}
-.cmd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
-.cmd code{flex:1 1 14em;background:none;border:0;padding:0;font-size:1.05rem;font-weight:700;color:var(--ink)}
-.cmd button{font:inherit;font-size:1rem;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:var(--link);cursor:pointer}
-.cmd button.done{background:var(--blue);color:#fff}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;list-style:none;padding:0!important;margin:14px 0!important}
-.facts li{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0!important}
-.facts b{display:block;font-size:1.2rem}
-.opts{display:grid;gap:10px;margin:12px 0}
-.opt{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.opt code{font-weight:700}
-.opt p{margin:.3em 0 0}
-.mock{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;max-width:420px}
-.mock .q{font-weight:700;margin-bottom:10px}
-.mock .row{display:flex;flex-wrap:wrap;gap:8px}
-.mock .btn{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:.95rem}
-.mock .btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
-.mock small{display:block;color:var(--mute);margin-top:10px}
+#home h2{font-size:1rem;color:var(--mute);font-weight:700;margin:26px 0 10px}
+#home section:first-child h2{margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.tile{display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:650;font-size:1.06rem;line-height:1.3}
+.tile:hover{border-color:var(--blue)}
+.tile .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--tint);color:var(--blue);display:grid;place-items:center}
+.empty{background:var(--soft);border-radius:14px;padding:16px 18px;margin-top:8px}
 </style>
-<main class="band">
+<main class="band" id="main">
  <div class="wrap">
+  <div id="home" hidden></div>
+  <p class="empty" id="none" hidden>No tips match that yet. Try another word, or contact Lincoln and he'll help.</p>
 
- <!-- ============================================================
-      TIPS: each tip is one <article class="tip" id="..." data-title="...">.
-      To add a tip, copy an article, give it a new id and data-title,
-      and put it where it should appear. The buttons at the top of the
-      page are made from data-title automatically.
-      ============================================================ -->
+<style>
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;margin:-6px 0 14px -6px;border:0;background:none;color:var(--link);font:inherit;font-weight:700;cursor:pointer;border-radius:10px}
+html.js .tip{display:none}
+html.js .tip.on{display:block}
+html:not(.js) .tip{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:28px}
+.tip h2{font-size:clamp(1.7rem,5.5vw,2.3rem);outline:none}
+.tip .ans{font-size:1.15rem;margin:0 0 18px}
+.dev{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--soft);margin:0 0 16px}
+.dev button{font:inherit;font-size:1rem;font-weight:650;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.dev button[aria-pressed=true]{background:var(--blue);color:#fff}
+html.js .tip[data-dev=phone] .pc,html.js .tip[data-dev=pc] .phone{display:none}
+html:not(.js) .dev{display:none}
+.for{font-weight:700;color:var(--mute);margin:14px 0 6px}
+html.js .tip[data-dev] .for{display:none}
+.steps{counter-reset:n;list-style:none;padding:0;margin:0 0 16px}
+.steps li{counter-increment:n;display:grid;grid-template-columns:2.4rem minmax(0,1fr);gap:12px;align-items:start;margin:0 0 14px}
+.steps li::before{content:counter(n);width:2.2rem;height:2.2rem;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+:root[data-theme=dark] .steps li::before{background:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .steps li::before{background:var(--blue)}}
+.cmd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:6px 0 16px}
+.cmd code{flex:1 1 12em;background:none;border:0;padding:0;font-size:1.02rem;font-weight:700}
+.nb{white-space:nowrap}
+.cmd button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:var(--link);cursor:pointer}
+.cmd button.done{background:var(--blue);color:#fff}
+.tip details{border-top:1px solid var(--line);padding:4px 0}
+.tip details:last-of-type{border-bottom:1px solid var(--line)}
+.tip summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--link)}
+.tip details ul{padding-inline-start:1.2em;margin:0 0 14px}
+.tip details li{margin:.45em 0}
+.tip details p{margin:.4em 0 14px}
+.rel{margin-top:22px;color:var(--mute)}
+</style>
 
- <article class="tip" id="big-video" data-title="Share a big video">
-  <h2>Share a big video</h2>
-  <p class="lead">Videos up to <b>100 MB</b> send the normal way. For bigger ones, up to <b>1 GB</b>, type <code>/bigvideo</code>.</p>
+  <!-- ==================================================================
+       TIPS. Each tip is one <article class="tip"> with:
+         id          short name, used in links (mattermost-tips.lyons.page/#id)
+         data-title  the question shown on its tile
+         data-topic  the heading its tile goes under (same words = same group)
+         data-icon   one of: video, shrink, poll, vote, flag, unread, folder, hector
+         data-k      extra search words people might type
+       Optional Phone/Computer tabs: add <div class="dev"></div> and wrap
+       the steps in <div class="phone"> and <div class="pc">.
+       To add a tip, copy an article and change these. Tiles build themselves.
+       ================================================================== -->
 
-  <div class="big" role="note">
-   <h3>Picked a video and nothing happened?</h3>
-   <p>If a video is over 100 MB, the app may seem to do nothing, or show a small message that files must be less than 100 MB.</p>
-   <p><b>That doesn't mean it can't be shared.</b> Use <code>/bigvideo</code> instead.</p>
-  </div>
+  <article class="tip" id="big-video" data-title="My video won't attach" data-topic="Sharing photos and videos" data-icon="video" data-k="big large video too big file 100 mb upload send bigvideo wont attach nothing happens movie clip">
+   <h2>My video won't attach</h2>
+   <p class="ans">Videos over 100 MB are too big for the normal attach button. You can still share them, up to 1 GB.</p>
+   <div class="dev"></div>
+   <div class="phone">
+    <p class="for">On a phone</p>
+    <ol class="steps">
+     <li><div>In the channel, type <code>/bigvideo</code> and send it.</div></li>
+     <li><div>Tap <b class="ui">Upload a large video</b> in the message that appears. Only you can see it.</div></li>
+     <li><div>In the page that opens, tap <b class="ui">Choose a video</b> and pick it.</div></li>
+     <li><div>Keep the page open until it says <b class="ui">Done</b>.</div></li>
+     <li><div>Back in the app, the message now says <b>"✅ Your video was posted."</b></div></li>
+    </ol>
+    <div class="cmd"><code>/bigvideo</code><button type="button" id="c-big" data-copy="/bigvideo" aria-label="Copy /bigvideo">Copy</button></div>
+   </div>
+   <div class="pc">
+    <p class="for">On a computer</p>
+    <ol class="steps">
+     <li><div>Drag the video into the channel, or attach it with the paperclip, like any other file.</div></li>
+     <li><div>Wait for the progress box to finish. Videos up to 1 GB work this way.</div></li>
+    </ol>
+   </div>
+   <details>
+    <summary>More details</summary>
+    <ul>
+     <li>Works with MP4, MOV, M4V, WebM and 3GP videos.</li>
+     <li>Start the upload within 15 minutes of typing <code>/bigvideo</code>. Each link posts one video.</li>
+     <li>Got interrupted (screen locked, page closed)? Tap the same link and choose the same video. It picks up where it stopped, or offers to start over.</li>
+     <li>Link expired? Type <code>/bigvideo</code> again.</li>
+     <li>Type it in a thread's reply box to post the video in that thread.</li>
+    </ul>
+   </details>
+   <p class="rel">Related: <a href="#smaller-videos">Make videos small enough to send normally</a></p>
+  </article>
 
-  <h3>On a phone</h3>
-  <ol class="steps">
-   <li><div>Open the channel where the video should go. Type <code>/bigvideo</code> and send it.</div></li>
-   <li><div>A message appears that only you can see. Tap <b class="ui">Upload a large video</b>.</div></li>
-   <li><div>It opens in your web browser. Tap <b class="ui">Choose a video</b> and pick your video.</div></li>
-   <li><div>Keep the page open and your phone awake until it says <b class="ui">Done</b>.</div></li>
-   <li><div>Go back to the app. The message changes to <b>"✅ Your video was posted."</b></div></li>
-  </ol>
-  <div class="cmd"><code>/bigvideo</code><button type="button" id="c-big" data-copy="/bigvideo" aria-label="Copy /bigvideo">Copy</button></div>
+  <article class="tip" id="smaller-videos" data-title="Make videos small enough to send normally" data-topic="Sharing photos and videos" data-icon="shrink" data-k="smaller size 1080p 4k camera settings resolution record video quality storage">
+   <h2>Make videos small enough to send normally</h2>
+   <p class="ans">Recording in 1080p instead of 4K keeps most short clips under 100 MB, so they attach the normal way.</p>
+   <p class="for">iPhone</p>
+   <ol class="steps">
+    <li><div>Open <b class="ui">Settings</b> → <b class="ui">Camera</b> → <b class="ui">Record Video</b>.</div></li>
+    <li><div>Choose <b class="ui">1080p HD at 30 fps</b>.</div></li>
+   </ol>
+   <p class="for">Android</p>
+   <ol class="steps">
+    <li><div>Open the <b class="ui">Camera</b> app's settings. It's a little different on each phone.</div></li>
+    <li><div>Find <b>video size</b> or <b>resolution</b>, and choose <b>1080p</b> (sometimes called <b>FHD</b>).</div></li>
+   </ol>
+   <details>
+    <summary>More details</summary>
+    <p>At 1080p, about a minute and a half of video fits in 100 MB. For longer videos, use <a href="#big-video">/bigvideo</a>.</p>
+   </details>
+  </article>
 
-  <ul class="facts" aria-label="Good to know">
-   <li><b>Up to 1 GB</b>per video</li>
-   <li><b>MP4, MOV, M4V, WebM or 3GP</b>video files</li>
-   <li><b>15 minutes</b>to start after typing /bigvideo</li>
-   <li><b>One video</b>per link</li>
-  </ul>
+  <article class="tip" id="make-poll" data-title="Make a quick poll" data-topic="Polls" data-icon="poll" data-k="poll vote survey question ask decide choose pizza when works">
+   <h2>Make a quick poll</h2>
+   <p class="ans">Ask a question and let everyone tap an answer. Works on phones and computers.</p>
+   <ol class="steps">
+    <li><div>In the channel, type <code>/poll</code> and send it with nothing after it.</div></li>
+    <li><div>In the <b class="ui">Create Poll</b> form, type the <b class="ui">Question</b>, <b class="ui">Option 1</b> and <b class="ui">Option 2</b>. <b class="ui">Option 3</b> is optional.</div></li>
+    <li><div>Tap <b class="ui">Create</b>.</div></li>
+   </ol>
+   <details>
+    <summary>Type it out instead (for more than 3 answers)</summary>
+    <p>Put the question and each answer in quotes:</p>
+    <div class="cmd"><code>/poll "Pizza or tacos?" "Pizza" "Tacos"</code><button type="button" id="c-p1" data-copy='/poll "Pizza or tacos?" "Pizza" "Tacos"' aria-label="Copy the pizza or tacos example">Copy</button></div>
+    <p>Leave out the answers for <b class="ui">Yes</b> and <b class="ui">No</b> buttons: <code>/poll "Game night Friday?"</code>. Give no answers or at least two; just one gets an error.</p>
+   </details>
+   <details>
+    <summary>Settings: more votes, live counts, anonymous</summary>
+    <p>These are the boxes and switches in the form. When typing a poll, add them at the end:</p>
+    <ul>
+     <li><code>--votes=2</code> lets everyone pick up to 2 answers. <code>--votes=0</code> means as many as they like. (<b class="ui">Number of Votes</b>)</li>
+     <li><code>--progress</code> shows the vote counts while the poll is open. (<b class="ui">Progress</b>)</li>
+     <li><code>--anonymous</code> hides who voted for what. (<b class="ui">Anonymous</b>)</li>
+     <li><code>--public-add-option</code> lets everyone add answers. (<b class="ui">Public Add Option</b>)</li>
+     <li><code>--anonymous-creator</code> hides who made the poll. (<b class="ui">Anonymous creator</b>)</li>
+    </ul>
+    <div class="cmd"><code>/poll "Which nights work?" "Friday" "Saturday" "Sunday" <span class="nb">--votes=0</span> <span class="nb">--progress</span></code><button type="button" id="c-p2" data-copy='/poll "Which nights work?" "Friday" "Saturday" "Sunday" --votes=0 --progress' aria-label="Copy the which nights example">Copy</button></div>
+    <p>On an iPhone, typing <code>--</code> often turns into a long dash "—", and the poll says "Unrecognized poll setting". Use the form, or tap <b>Copy</b> and paste.</p>
+   </details>
+   <p class="rel">Related: <a href="#vote">Vote or change your vote</a> · <a href="#end-poll">End or delete my poll</a></p>
+  </article>
 
-  <div class="note">
-   <p><b>Got interrupted?</b> If your screen locked or the page closed, tap the same link again and choose the same video. It picks up where it stopped, or offers to start over.</p>
-   <p><b>Link expired?</b> Type <code>/bigvideo</code> again for a new one.</p>
-   <p><b>In a thread?</b> Type <code>/bigvideo</code> in the thread's reply box, and the video goes in that thread.</p>
-  </div>
+  <article class="tip" id="vote" data-title="Vote or change your vote" data-topic="Polls" data-icon="vote" data-k="vote poll change answer reset undo results who voted">
+   <h2>Vote or change your vote</h2>
+   <p class="ans">Tap an answer to vote. You can change it until the poll ends.</p>
+   <ol class="steps">
+    <li><div>Tap an answer. A note only you see says <b>"Your vote has been counted."</b></div></li>
+    <li><div>Changed your mind? Tap a different answer, and your vote moves there.</div></li>
+    <li><div>To take your vote back, tap <b class="ui">Reset Your Vote</b>.</div></li>
+   </ol>
+   <details>
+    <summary>More details</summary>
+    <ul>
+     <li>While the poll is open, it shows the total number of votes. Who voted for what shows when the poll ends.</li>
+     <li>If the poll allows more than one vote, tapping another answer adds a vote instead of moving it. <b class="ui">Reset Your Votes</b> clears them all.</li>
+    </ul>
+   </details>
+  </article>
 
-  <h3>On a computer</h3>
-  <p>In the desktop app or a web browser, just drag the video into the channel, or attach it with the paperclip as usual. Videos up to 1 GB work, and a progress box shows while it uploads.</p>
+  <article class="tip" id="end-poll" data-title="End or delete my poll" data-topic="Polls" data-icon="flag" data-k="end close stop finish delete remove poll add option answer results">
+   <h2>End or delete my poll</h2>
+   <p class="ans">Only the person who made a poll can use these buttons, even though everyone sees them.</p>
+   <ol class="steps">
+    <li><div><b class="ui">End Poll</b> closes voting. Confirm, and the poll shows the results and who voted for each answer.</div></li>
+    <li><div><b class="ui">Delete Poll</b> removes it completely. It asks you to confirm first.</div></li>
+    <li><div><b class="ui">Add Option</b> adds another answer while the poll is open.</div></li>
+   </ol>
+  </article>
 
-  <h3>Make most videos small enough to send normally</h3>
-  <p>Recording in 1080p instead of 4K keeps most short clips under 100 MB, so they send the normal way.</p>
-  <ul>
-   <li><b>iPhone:</b> open <b class="ui">Settings</b> → <b class="ui">Camera</b> → <b class="ui">Record Video</b>, and choose <b class="ui">1080p HD at 30 fps</b>. That's about a minute and a half of video per 100 MB.</li>
-   <li><b>Android:</b> it depends on the phone. Open the <b class="ui">Camera</b> app's settings, look for <b>video size</b> or <b>resolution</b>, and choose <b>1080p</b> (sometimes called <b>FHD</b>).</li>
-  </ul>
+  <article class="tip" id="unread-only" data-title="Only see channels with new messages" data-topic="Organizing your chat" data-icon="unread" data-k="unread new messages filter hide read channels clutter sidebar too many channels group collapse">
+   <h2>Only see channels with new messages</h2>
+   <p class="ans">Hide the channels you've already read, so the new stuff is easy to find.</p>
+   <div class="dev"></div>
+   <div class="phone">
+    <p class="for">On a phone</p>
+    <ol class="steps">
+     <li><div>In your channel list, tap the <b class="ui">filter</b> button to the left of <b class="ui">Find channels</b> at the top.</div></li>
+     <li><div>Now only channels with new messages show. Tap it again to see everything.</div></li>
+    </ol>
+    <p>You can also tap a heading like <b class="ui">CHANNELS</b> to fold it up. Channels with new messages still show.</p>
+   </div>
+   <div class="pc">
+    <p class="for">On a computer</p>
+    <ol class="steps">
+     <li><div>Click the <b class="ui">Settings</b> gear at the top right.</div></li>
+     <li><div>Choose <b class="ui">Sidebar</b>, then click <b class="ui">Edit</b> next to <b class="ui">Group unread channels separately</b>.</div></li>
+     <li><div>Choose <b class="ui">On</b> and click <b class="ui">Save</b>.</div></li>
+    </ol>
+    <p>Channels with new messages now sit together at the top, and your phone shows them the same way.</p>
+   </div>
+  </article>
 
-  <p>Not sure what to do? <b>Ask Hector.</b> Send him a message, or type <code>@hector</code> in a channel.</p>
- </article>
+  <article class="tip" id="categories" data-title="Group channels into my own categories" data-topic="Organizing your chat" data-icon="folder" data-k="category categories folder group organize sort sidebar channels custom move">
+   <h2>Group channels into my own categories</h2>
+   <p class="ans">Make your own groups, like "Family news" or "Planning". You set them up on a computer, and they show on your phone too.</p>
+   <p class="for">On a computer (web or desktop app)</p>
+   <ol class="steps">
+    <li><div>In the left sidebar, point at a channel and click its <b class="ui">⋮</b> menu.</div></li>
+    <li><div>Choose <b class="ui">Move to...</b> → <b class="ui">New Category</b>.</div></li>
+    <li><div>Type a name and click <b class="ui">Create</b>. The channel moves into it.</div></li>
+    <li><div>To add more channels, use <b class="ui">⋮</b> → <b class="ui">Move to...</b> and pick your category.</div></li>
+   </ol>
+   <details>
+    <summary>More details</summary>
+    <p>Phones can't make or change categories, but they show the ones you set up. Categories are just for you; nobody else sees your groups.</p>
+   </details>
+  </article>
 
- <article class="tip" id="polls" data-title="Make a quick poll">
-  <h2>Make a quick poll</h2>
-  <p class="lead">Ask the family a question and let everyone tap an answer. Works on phones and computers.</p>
+  <article class="tip" id="ask-hector" data-title="Ask Hector for help" data-topic="Getting help" data-icon="hector" data-k="hector ai helper bot question ask help search old messages memories">
+   <h2>Ask Hector for help</h2>
+   <p class="ans">Hector is the family's helper. He can answer questions, look things up and find old family messages.</p>
+   <ol class="steps">
+    <li><div>Send Hector a direct message, the same way you'd message anyone in the family.</div></li>
+    <li><div>Or type <code>@hector</code> at the start of a message in a channel. Everyone in that channel sees his answer.</div></li>
+   </ol>
+   <p>Still stuck? Contact Lincoln. New to the chat? Start with the <a href="https://mattermost-setup.lyons.page">setup guide</a>.</p>
+  </article>
 
-  <h3>The easiest way: the poll form</h3>
-  <ol class="steps">
-   <li><div>In the channel, type <code>/poll</code> with nothing after it, and send it.</div></li>
-   <li><div>A <b class="ui">Create Poll</b> form opens. Fill in the <b class="ui">Question</b>, <b class="ui">Option 1</b> and <b class="ui">Option 2</b>. <b class="ui">Option 3</b> is optional.</div></li>
-   <li><div>Leave the other settings as they are, or see what they do below.</div></li>
-   <li><div>Tap <b class="ui">Create</b>. The poll appears in the channel.</div></li>
-  </ol>
-  <p>The form has room for three answers. For more, type the poll out instead.</p>
-
-  <h3>Type it out</h3>
-  <p>Type <code>/poll</code>, then the question in quotes, then each answer in quotes:</p>
-  <div class="cmd"><code>/poll "Pizza or tacos?" "Pizza" "Tacos"</code><button type="button" id="c-p1" data-copy='/poll "Pizza or tacos?" "Pizza" "Tacos"' aria-label="Copy the pizza or tacos example">Copy</button></div>
-  <p>For a yes-or-no question, leave out the answers. You'll get <b class="ui">Yes</b> and <b class="ui">No</b> buttons:</p>
-  <div class="cmd"><code>/poll "Game night Friday?"</code><button type="button" id="c-p2" data-copy='/poll "Game night Friday?"' aria-label="Copy the game night example">Copy</button></div>
-  <p>Give either no answers or at least two. Just one answer gets an error.</p>
-
-  <div class="mock" aria-hidden="true">
-   <div class="q">Pizza or tacos?</div>
-   <div class="row"><span class="btn">Pizza</span><span class="btn">Tacos</span><span class="btn p">Reset Your Vote</span></div>
-   <div class="row" style="margin-top:8px"><span class="btn">Add Option</span><span class="btn">End Poll</span><span class="btn">Delete Poll</span></div>
-   <small>What a poll looks like (example)</small>
-  </div>
-
-  <h3>Voting</h3>
-  <ul>
-   <li><b>Tap an answer</b> to vote. A note only you can see says <b>"Your vote has been counted."</b></li>
-   <li><b>Changed your mind?</b> Tap a different answer, and your vote moves there.</li>
-   <li><b>Take your vote back</b> with <b class="ui">Reset Your Vote</b>.</li>
-   <li>While the poll is open, it shows the total number of votes. Who voted for what shows when the poll ends.</li>
-  </ul>
-
-  <h3>If you made the poll</h3>
-  <p>Everyone sees these buttons, but only the person who made the poll can use them:</p>
-  <ul>
-   <li><b class="ui">Add Option</b>: add another answer.</li>
-   <li><b class="ui">End Poll</b>: close voting. It asks you to confirm. Then the poll shows the results and who voted for each answer, and a short note in the poll's thread says it has ended.</li>
-   <li><b class="ui">Delete Poll</b>: remove the poll completely. It asks you to confirm first.</li>
-  </ul>
-
-  <h3>Extra settings</h3>
-  <p>In the form, these are the switches and boxes under the answers. When typing a poll, add them at the end, after the last quote:</p>
-  <div class="opts">
-   <div class="opt"><code>--progress</code><p>Show how many votes each answer has while the poll is open. Form: <b class="ui">Progress</b>.</p></div>
-   <div class="opt"><code>--votes=2</code><p>Let everyone pick up to 2 answers. Use <code>--votes=0</code> for as many as they like. Form: <b class="ui">Number of Votes</b>. With more than one vote, tapping another answer adds a vote instead of moving it, and <b class="ui">Reset Your Votes</b> clears them all.</p></div>
-   <div class="opt"><code>--anonymous</code><p>Don't show who voted for what when the poll ends. Form: <b class="ui">Anonymous</b>.</p></div>
-   <div class="opt"><code>--public-add-option</code><p>Let everyone add answers, not just you. Form: <b class="ui">Public Add Option</b>.</p></div>
-   <div class="opt"><code>--anonymous-creator</code><p>Don't show who made the poll. Form: <b class="ui">Anonymous creator</b>.</p></div>
-  </div>
-  <p>For example, a "which nights work?" poll where everyone can pick several and see the counts:</p>
-  <div class="cmd"><code>/poll "Which nights work for dinner?" "Friday" "Saturday" "Sunday" --votes=0 --progress</code><button type="button" id="c-p3" data-copy='/poll "Which nights work for dinner?" "Friday" "Saturday" "Sunday" --votes=0 --progress' aria-label="Copy the dinner nights example">Copy</button></div>
-
-  <div class="big" role="note">
-   <h3>On an iPhone, two dashes can turn into one long dash</h3>
-   <p>iPhones often change <code>--</code> into "—" as you type, and then the poll says <b>"Unrecognized poll setting."</b> The easy fix is to use the poll form for settings. You can also tap <b>Copy</b> on an example above and paste it.</p>
-  </div>
- </article>
-
- <!-- ============ END OF TIPS ============ -->
+  <!-- ============================== END OF TIPS ============================== -->
 
  </div>
 </main>
 
 <style>
-.help{background:var(--soft)}
-.help p{margin:.3em 0;font-size:1.1rem}
 .foot{background:var(--navy);color:#d7dff0;font-size:.95rem}
 .foot p{margin:.3em 0;max-width:60em}
 .foot a{color:#fff}
 </style>
-<section class="help band" aria-label="Help">
- <div class="wrap">
-  <p><b>Still stuck?</b> Contact Lincoln. He set this up and is happy to help.</p>
-  <p>New to the chat? The <a href="https://mattermost-setup.lyons.page">setup guide</a> walks you through getting in.</p>
- </div>
-</section>
 <footer class="foot band">
  <div class="wrap">
-  <p><b style="color:#fff">Lyons Family Chat</b> · <a href="https://mattermost-setup.lyons.page">Setup guide</a> · Server: <a href="https://mattermost.lyons.page">mattermost.lyons.page</a></p>
+  <p><b style="color:#fff">Still stuck?</b> Contact Lincoln. He's happy to help.</p>
+  <p><a href="https://mattermost-setup.lyons.page">Setup guide</a> · Server: <a href="https://mattermost.lyons.page">mattermost.lyons.page</a></p>
   <p>Our chat runs on Mattermost, open-source chat software. These tips were made by our family and aren't from, or affiliated with, Mattermost, Inc.</p>
  </div>
 </footer>
-
 <p class="sr" id="live" aria-live="polite"></p>
 
 <script>
 {
+  const root = document.documentElement;
+  root.classList.add('js');
+  const tips = [...document.querySelectorAll('article.tip')];
+  const home = document.getElementById('home');
+  const none = document.getElementById('none');
+  const q = document.getElementById('q');
   const live = document.getElementById('live');
+  document.getElementById('searchbox').hidden = false;
 
-  // buttons at the top, one per tip
-  document.getElementById('jump').innerHTML = [...document.querySelectorAll('article.tip')]
-    .map(t => `<li><a href="#${t.id}">${t.dataset.title.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';')}</a></li>`).join('');
+  const ICONS = {
+    video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',
+    shrink: '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+    poll: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+    vote: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>',
+    flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    unread: '<path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/>',
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    hector: '<path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M9 10h.01M15 10h.01M9 13.5c1.8 1.3 4.2 1.3 6 0"/>'
+  };
+  const esc = s => s.replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
+  // home screen: tiles grouped by topic, in the order the tips appear
+  const topics = [...new Set(tips.map(t => t.dataset.topic))];
+  home.innerHTML = topics.map(topic => `<section><h2>${esc(topic)}</h2><div class="tiles">` +
+    tips.filter(t => t.dataset.topic === topic).map(t =>
+      `<a class="tile" href="#${t.id}" data-id="${t.id}"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[t.dataset.icon] || ICONS.hector}</svg></span><span>${esc(t.dataset.title)}</span></a>`
+    ).join('') + '</div></section>').join('');
+
+  // a back button at the top of every tip
+  tips.forEach(t => t.insertAdjacentHTML('afterbegin', '<button type="button" class="back">‹ All tips</button>'));
+
+  // phone / computer tabs
+  const guess = () => /iPhone|iPad|iPod|Android/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? 'phone' : 'pc';
+  let dev = guess();
+  try { dev = localStorage.getItem('dev') || dev; } catch (e) {}
+  const setDev = d => {
+    dev = d;
+    try { localStorage.setItem('dev', d); } catch (e) {}
+    tips.forEach(t => { if (t.querySelector('.dev')) t.dataset.dev = d; });
+    document.querySelectorAll('.dev button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.d === d)));
+  };
+  document.querySelectorAll('.dev').forEach(box => {
+    box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Show steps for');
+    box.innerHTML = '<button type="button" data-d="phone">Phone</button><button type="button" data-d="pc">Computer</button>';
+    box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setDev(b.dataset.d); });
+  });
+  setDev(dev);
+
+  // search across titles, topics, keywords and the tip text
+  const norm = s => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9/ ]+/g, ' ');
+  const text = Object.fromEntries(tips.map(t => [t.id, norm(t.dataset.title + ' ' + t.dataset.topic + ' ' + (t.dataset.k || '') + ' ' + t.textContent)]));
+  const filter = () => {
+    const words = norm(q.value).split(' ').filter(Boolean);
+    let shown = 0;
+    home.querySelectorAll('section').forEach(sec => {
+      let any = false;
+      sec.querySelectorAll('.tile').forEach(a => {
+        const ok = words.every(w => text[a.dataset.id].includes(w));
+        a.hidden = !ok; if (ok) { any = true; shown++; }
+      });
+      sec.hidden = !any;
+    });
+    none.hidden = shown > 0;
+    live.textContent = words.length ? (shown ? shown + (shown === 1 ? ' tip' : ' tips') + ' found' : 'No tips found') : '';
+  };
+
+  // which screen to show: the tiles, or one tip
+  let fromHome = false;
+  const route = () => {
+    const tip = tips.find(t => t.id === location.hash.slice(1));
+    tips.forEach(t => t.classList.toggle('on', t === tip));
+    home.hidden = !!tip;
+    if (tip) {
+      none.hidden = true;
+      scrollTo(0, 0);
+      const h = tip.querySelector('h2'); h.setAttribute('tabindex', '-1'); h.focus({preventScroll: true});
+    } else filter();
+  };
+  const goHome = () => { history.replaceState(null, '', location.pathname); route(); };
+
+  q.addEventListener('input', () => { if (location.hash) goHome(); else filter(); });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const first = home.querySelector('.tile:not([hidden])'); if (first) { fromHome = true; location.hash = first.dataset.id; } }
+  });
+  home.addEventListener('click', e => { if (e.target.closest('.tile')) fromHome = true; });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.back')) return;
+    if (fromHome) { fromHome = false; history.back(); } else goHome();
+  });
+  addEventListener('hashchange', route);
+  route();
+
+  // copy buttons
   document.querySelectorAll('[data-copy]').forEach(b => {
     b.addEventListener('click', async () => {
-      const text = b.dataset.copy;
+      const t = b.dataset.copy;
       let ok = false;
-      try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
-        const r = document.createRange();
-        r.selectNodeContents(b.previousElementSibling);
+      try { await navigator.clipboard.writeText(t); ok = true; } catch (e) {
+        const r = document.createRange(); r.selectNodeContents(b.previousElementSibling);
         const s = getSelection(); s.removeAllRanges(); s.addRange(r);
         try { ok = document.execCommand('copy'); } catch (e2) {}
       }
-      b.textContent = ok ? 'Copied' : 'Selected';
-      b.classList.toggle('done', ok);
-      live.textContent = ok ? 'Copied ' + text : 'Text selected. Copy it from the menu.';
+      b.textContent = ok ? 'Copied' : 'Selected'; b.classList.toggle('done', ok);
+      live.textContent = ok ? 'Copied ' + t : 'Text selected. Copy it from the menu.';
       setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 2500);
     });
   });
