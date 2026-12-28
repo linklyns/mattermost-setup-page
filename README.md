@@ -13,14 +13,14 @@ To update Hector's abilities, edit the list after the `HECTOR ABILITIES` comment
 
 ## Adding a tip
 
-The tips page shows a search box and big tiles grouped by topic. Each tile opens one tip on its own screen, with its own link (`https://mattermost-tips.lyons.page/#id`).
+The tips page is a search box above a list of questions grouped by topic. Tapping a question opens its answer, and opening one puts its link in the address bar (`https://mattermost-tips.lyons.page/#id`).
 
-1. In `tips.html`, find the `TIPS` comment. Each tip is one `<article class="tip">…</article>`.
-2. Copy an article and change:
-   - `id`: short, lowercase, with dashes. It's the tip's link.
-   - `data-title`: the question on its tile.
-   - `data-topic`: the heading it goes under. Use the same words to join an existing group.
-   - `data-icon`: video, shrink, poll, vote, flag, unread, folder or hector.
+1. In `tips.html`, find the `TIPS` comment. Each topic is a `<section class="grp">`, and each question is a `<details class="tip">`.
+2. Copy a `<details>` block and change:
+   - `id`: short, lowercase, with dashes. It's the question's link.
+   - `<summary>`: the question.
    - `data-k`: extra words people might search for.
-3. Write a one-sentence answer, then up to 5 numbered steps. Put extras in a "More details" fold. For different phone and computer steps, add `<div class="dev"></div>` and wrap the steps in `<div class="phone">` and `<div class="pc">`.
-4. Commit, push, and click Redeploy in Coolify.
+3. Write a one-sentence answer (`class="ans"`), then up to 5 numbered steps. Extras go in the `good` list underneath.
+   For different phone and computer steps, add `data-both` to the `<details>`, put `<div class="devs"></div>` under the answer, and wrap the steps in `<div class="phone">` and `<div class="pc">`.
+4. For a new topic, copy a whole `<section>`.
+5. Commit, push, and click Redeploy in Coolify.
