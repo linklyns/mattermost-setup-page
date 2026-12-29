@@ -296,14 +296,21 @@ html:not(.js) .cmd button{display:none}
  <section class="grp">
   <h2>Getting help<small>When you're stuck.</small></h2>
   <div>
-   <details class="tip" id="ask-hector" data-k="hector ai helper bot question ask help search old messages memories">
+   <details class="tip" id="ask-hector" data-k="hector ai helper bot claude anthropic privacy question ask help search old messages memories dig deep">
     <summary>Ask Hector for help</summary>
     <div class="body">
      <p class="ans">Hector is the family's helper. He can answer questions, look things up and find old family messages.</p>
+     <!-- HECTOR PROVIDER: who runs Hector. If Hector goes back to the model on our own server, replace the line below with: "He runs on our own server, so nothing you ask him leaves home." -->
+     <p>Hector uses Claude, an AI from Anthropic. What you ask or send him, and anything he reads to answer, is sent to Anthropic.</p>
+     <!-- /HECTOR PROVIDER -->
      <ol class="st">
       <li>Send Hector a direct message, the same way you'd message anyone in the family.</li>
       <li>Or start a message in a channel with <code>@hector</code>. Everyone in that channel sees his answer.</li>
      </ol>
+     <ul class="good">
+      <li>He's good at finding old family messages and getting names and dates right.</li>
+      <li>For a more thorough search, put <b>dig deep</b> in your message.</li>
+     </ul>
      <p class="rel">New to the chat? Start with the <a href="https://mattermost-setup.lyons.page">setup guide</a>.</p>
     </div>
    </details>
